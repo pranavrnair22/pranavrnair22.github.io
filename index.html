@@ -3,156 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pranav Rajesh Nair — Robotics &amp; Perception</title>
-<meta name="description" content="Robotics M.S. student at Northeastern building perception and learning systems for real robots: LiDAR odometry in adverse weather, imitation learning on a UR5, vision-based safety, and a chess-playing robot.">
+<title>Pranav Rajesh Nair · Robotics</title>
+<meta name="description" content="Pranav Rajesh Nair, M.S. Robotics student at Northeastern University. Perception, imitation learning and human-robot safety on real robots.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦾</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F3F5F4; --panel:#FFFFFF; --ink:#18212B; --muted:#56616E; --rule:#D3D9DD;
-  --zone:#D89B00; --zone-fill:rgba(216,155,0,.12); --hand:#2257C9; --hand-fill:rgba(34,87,201,.14);
-  --link:#2257C9; color-scheme:light;
-  --font:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --paper:#F5F6F3; --panel:#FFFFFF; --ink:#141B24; --body:#27313D; --muted:#5B6673; --rule:#DCE1E4;
+  --night:#0E1620; --night-2:#16212E; --night-ink:#EEF2F5; --night-muted:#A9B6C3;
+  --amber:#E2A400; --amber-ink:#8A5F00; --amber-soft:rgba(226,164,0,.14);
+  --blue:#2F63D8; --blue-soft:rgba(47,99,216,.14); --link:#2457C8;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --text:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#121922;--panel:#18212C;--ink:#E5EAEE;--muted:#9AA6B2;--rule:#2B3744;
-    --zone:#F0B414;--zone-fill:rgba(240,180,20,.12);--hand:#7EA6FF;--hand-fill:rgba(126,166,255,.16);
-    --link:#8DB0FF;color-scheme:dark;}
+  :root{--paper:#11181F;--panel:#17212B;--ink:#F0F3F6;--body:#D3DAE1;--muted:#98A5B2;--rule:#283542;
+    --amber-ink:#F2BE3A;--blue:#8AAEFF;--blue-soft:rgba(138,174,255,.16);--link:#93B4FF;color-scheme:dark}
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-a{color:var(--link);text-underline-offset:.18em}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hand);outline-offset:3px;border-radius:2px}
-img,video{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
-p{margin:0 0 1rem;max-width:68ch}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--body);font-family:var(--text);font-size:1.125rem;line-height:1.72;
+  -webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:3px}
+img{max-width:100%;display:block;height:auto}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.75rem}
+p{margin:0 0 1.1rem;max-width:66ch}
+b,strong{color:var(--ink);font-weight:600}
 
-/* Top */
-header.top{padding:3.5rem 0 3rem;border-bottom:1px solid var(--rule)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
-h1{font-stretch:68%;font-weight:800;font-size:clamp(3rem,8vw,5.6rem);line-height:.92;letter-spacing:-.01em;margin:0 0 1.25rem}
-.lede{font-size:1.25rem;line-height:1.5;max-width:34ch;margin-bottom:1.5rem}
-.links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:0 0 1.5rem;padding:0;list-style:none;font-weight:600}
-.avail{color:var(--muted);font-size:.95rem;margin:0}
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,22,32,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem;gap:1rem}
+.nav .mark{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--night-ink);text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--night-muted);text-decoration:none;font-size:.98rem;font-weight:500}
+.nav ul a:hover{color:#fff}
 
-/* Zone widget */
-.zone{margin:0;background:var(--panel);border:1px solid var(--rule);padding:1.25rem 1.25rem 1rem}
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--night);color:var(--night-ink);overflow:hidden;isolation:isolate}
+#cloud{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,var(--night) 0%,rgba(14,22,32,.92) 38%,rgba(14,22,32,.35) 70%,rgba(14,22,32,.15) 100%)}
+.hero .wrap{padding-top:6rem;padding-bottom:5.5rem}
+.hero h1{font-family:var(--display);font-weight:750;font-size:clamp(3.2rem,8.4vw,6.6rem);line-height:.95;letter-spacing:-.035em;
+  margin:0 0 1.6rem;color:#fff;font-variation-settings:"opsz" 96}
+.hero .lede{font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.55;color:var(--night-ink);max-width:31ch;margin-bottom:2rem}
+.edu{list-style:none;padding:0;margin:0 0 2.25rem;color:var(--night-muted);font-size:1.02rem;line-height:1.55}
+.edu li{margin:0 0 .35rem}
+.edu b{color:var(--night-ink)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.2rem;border-radius:999px;font-weight:600;font-size:1rem;
+  text-decoration:none;border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .15s,border-color .15s}
+.btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1A1200}
+.btn.primary:hover{background:#F2B514}
+.avail{margin-top:2rem;font-size:.98rem;color:var(--night-muted)}
+.avail::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#3FCB7E;margin-right:.6rem;vertical-align:.08em;box-shadow:0 0 0 4px rgba(63,203,126,.18)}
+.cloud-note{position:absolute;right:1.75rem;bottom:1.2rem;font-size:.8rem;color:rgba(169,182,195,.75);margin:0}
+
+/* ---------- Focus strip ---------- */
+.focus{background:var(--panel);border-bottom:1px solid var(--rule)}
+.focus .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.focus div{padding:2rem 2rem 2rem 0}
+.focus div+div{padding-left:2rem;border-left:1px solid var(--rule)}
+.focus h3{font-family:var(--display);font-size:1.2rem;font-weight:650;color:var(--ink);margin:0 0 .4rem;letter-spacing:-.01em}
+.focus p{font-size:1rem;color:var(--muted);margin:0;line-height:1.6}
+
+/* ---------- Sections ---------- */
+section{padding:6rem 0}
+.sec-head{margin-bottom:3.5rem}
+h2{font-family:var(--display);font-weight:750;font-size:clamp(2.3rem,4.6vw,3.4rem);line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin:0 0 .75rem}
+.sec-head p{color:var(--muted);font-size:1.15rem;margin:0}
+
+.project{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:2.75rem;margin-bottom:2rem}
+.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;margin-bottom:1.75rem}
+.p-top h3{font-family:var(--display);font-weight:700;font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin:0 0 .5rem}
+.when{color:var(--muted);font-size:.98rem;margin:0}
+.stat{text-align:right;flex-shrink:0}
+.stat b{display:block;font-family:var(--display);font-size:2.4rem;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--amber-ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--muted);display:block;max-width:19ch;margin-left:auto;line-height:1.35;margin-top:.35rem}
+.lead{display:grid;grid-template-columns:1fr 1.15fr;gap:2.75rem;align-items:start;margin-bottom:2.5rem}
+.result{font-size:1.22rem;line-height:1.6;color:var(--ink);margin:0}
+.media{margin:0}
+.media figcaption,.zone figcaption{font-size:.92rem;color:var(--muted);margin-top:.65rem;line-height:1.5}
+.yt{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.photo img{border-radius:12px}
+.photo{margin:0 0 2.5rem}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;padding-top:2.25rem;border-top:1px solid var(--rule)}
+h4{font-family:var(--display);font-size:1.1rem;font-weight:650;color:var(--ink);margin:0 0 .75rem;letter-spacing:-.005em}
+h4:not(:first-child){margin-top:2rem}
+ol,ul{padding-left:1.3rem;margin:0 0 1rem;max-width:64ch}
+li{margin-bottom:.6rem}
+li::marker{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:1rem}
+th,td{text-align:left;padding:.65rem .8rem .65rem 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:.9rem}
+td.num,th.num{text-align:right;padding-right:0}
+tr.mine td{font-weight:600;color:var(--ink)}
+tr.mine td:first-child{box-shadow:inset 3px 0 0 var(--amber);padding-left:.75rem}
+.note{color:var(--muted);font-size:1rem;margin-top:1rem}
+.refs{list-style:none;padding:0;margin:0 0 .5rem}
+.refs li{font-size:1rem;line-height:1.6;padding:.85rem 0 .85rem 1rem;border-left:3px solid var(--amber);margin-bottom:.75rem;background:var(--amber-soft);border-radius:0 8px 8px 0;padding-right:1rem}
+.tools{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0}
+.tools li{margin:0;font-size:.9rem;padding:.25rem .7rem;border-radius:999px;background:var(--blue-soft);color:var(--ink)}
+
+/* ---------- Safety zone widget ---------- */
+.zone{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:1.25rem 1.25rem 1rem}
 .zone svg{width:100%;height:auto;touch-action:none;display:block}
 .zone .hand{cursor:grab}
 .zone .hand:active{cursor:grabbing}
-.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.75rem 0 .5rem;font-variant-numeric:tabular-nums}
-.readout div{font-size:.85rem;color:var(--muted)}
-.readout b{display:block;font-size:1.5rem;font-stretch:80%;color:var(--ink)}
-.zone figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
-.state-stop b{color:#C0392B}
-@media (prefers-color-scheme:dark){.state-stop b{color:#FF7B6B}}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:.9rem 0 .25rem;font-variant-numeric:tabular-nums}
+.readout div{font-size:.85rem;color:var(--muted);line-height:1.3}
+.readout b{display:block;font-family:var(--display);font-size:1.6rem;font-weight:700;color:var(--ink);margin-top:.2rem;letter-spacing:-.02em}
+.state-stop b{color:#C23B2A}
+@media (prefers-color-scheme:dark){.state-stop b{color:#FF8572}}
 
-/* Sections */
-section{padding:4rem 0;border-bottom:1px solid var(--rule)}
-h2{font-stretch:75%;font-weight:800;font-size:2.4rem;line-height:1.05;margin:0 0 2rem}
-h3{font-stretch:85%;font-weight:750;font-size:1.75rem;line-height:1.15;margin:0 0 .4rem}
-h4{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem}
+/* ---------- Publications & skills ---------- */
+#publications{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pubs{list-style:none;padding:0;margin:0;display:grid;gap:0;max-width:none}
+.pubs li{display:grid;grid-template-columns:11rem 1fr;gap:2rem;padding:1.6rem 0;border-top:1px solid var(--rule);margin:0}
+.pubs li:last-child{border-bottom:1px solid var(--rule)}
+.pubs .kind{font-family:var(--display);font-weight:650;color:var(--amber-ink);font-size:1rem}
+.pubs p{margin:0}
+.pubs .title{color:var(--ink);font-weight:500}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 3rem}
+.skills h4{margin-bottom:.5rem}
+.skills p{color:var(--body);margin:0;font-size:1.05rem}
+.end{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--rule)}
 
-.project{padding:3rem 0;border-top:1px solid var(--rule)}
-.project:first-of-type{border-top:0;padding-top:0}
-.when{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
-.result{font-size:1.2rem;line-height:1.45;max-width:60ch;margin-bottom:1.5rem}
-.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:2.5rem}
-.media{margin:0 0 1.75rem}
-figure{margin:0}
-.media figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem}
-.yt{position:relative;aspect-ratio:16/9;background:#000}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-ol,ul{padding-left:1.25rem;margin:0 0 1rem;max-width:66ch}
-li{margin-bottom:.5rem}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.98rem}
-th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:700}
-td.num,th.num{text-align:right;padding-right:0}
-tr.mine td{font-weight:700}
-.facts p{color:var(--muted)}
-.formula{font-size:1.05rem;background:var(--panel);border-left:4px solid var(--zone);padding:.6rem .9rem;margin:0 0 1rem;max-width:fit-content}
-
-.pubs li{margin-bottom:1rem}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem 2rem}
-.skills h4{margin-top:0}
-.skills p{color:var(--muted);margin:0}
-footer{padding:3rem 0 4rem}
-footer p{color:var(--muted)}
-
-@media (max-width:860px){
-  .hero,.cols{grid-template-columns:1fr}
-  header.top{padding-top:2.5rem}
-  section{padding:3rem 0}
-  .readout b{font-size:1.15rem}
-  .readout div{font-size:.78rem}
+@media (max-width:900px){
+  .lead,.cols{grid-template-columns:1fr}
+  .lead{gap:1.5rem}
+  .focus .wrap{grid-template-columns:1fr}
+  .focus div,.focus div+div{padding:1.5rem 0;border-left:0}
+  .focus div+div{border-top:1px solid var(--rule)}
+  .skills{grid-template-columns:1fr 1fr}
+  .pubs li{grid-template-columns:1fr;gap:.35rem}
 }
-@media print{.zone,.media .yt{display:none}}
+@media (max-width:640px){
+  body{font-size:1.06rem}
+  .wrap{padding:0 1.25rem}
+  .nav ul{display:none}
+  .hero .wrap{padding-top:4rem;padding-bottom:4rem}
+  .hero::after{background:linear-gradient(180deg,rgba(14,22,32,.55) 0%,var(--night) 75%)}
+  section{padding:4rem 0}
+  .project{padding:1.5rem;border-radius:14px}
+  .p-top{flex-direction:column;gap:1rem}
+  .stat{text-align:left}.stat span{margin-left:0}
+  .skills{grid-template-columns:1fr}
+  .readout b{font-size:1.2rem}
+  .cloud-note{display:none}
+}
+@media print{.nav,#cloud,.zone{display:none}.hero{background:none;color:#000}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap hero">
-    <div>
-      <h1>Pranav Rajesh&nbsp;Nair</h1>
-      <p class="lede">I build perception and learning systems that run on real robots: LiDAR odometry in snow, imitation learning on a UR5, and camera-based safety around people.</p>
-      <ul class="links">
-        <li><a href="assets/Pranav_Rajesh_Nair_Resume.pdf">Resume (PDF)</a></li>
-        <li><a href="https://github.com/pranavrnair22">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/pranav-nair-b69b47265">LinkedIn</a></li>
-        <li><a href="mailto:nair.p2@northeastern.edu">nair.p2@northeastern.edu</a></li>
-      </ul>
-      <p class="avail">M.S. Robotics, Northeastern University (GPA 4.0). Available for co-op Jan – Aug 2027.</p>
-    </div>
-
-    <figure class="zone" aria-labelledby="zone-cap">
-      <svg viewBox="0 0 520 340" role="img" aria-label="Interactive safety zone: drag the blue hand zone into the yellow robot zone to see the robot slow down">
-        <defs>
-          <clipPath id="robotClip"><circle cx="200" cy="170" r="140"/></clipPath>
-        </defs>
-        <circle cx="200" cy="170" r="140" fill="var(--zone-fill)" stroke="var(--zone)" stroke-width="2.5"/>
-        <g id="overlap" clip-path="url(#robotClip)"><circle id="handFillClip" cx="400" cy="120" r="35" fill="var(--zone)" opacity=".45"/></g>
-        <!-- robot arm glyph -->
-        <g stroke="var(--ink)" stroke-width="7" stroke-linecap="round" fill="none">
-          <line x1="175" y1="215" x2="225" y2="215"/>
-          <line x1="200" y1="215" x2="185" y2="160"/>
-          <line x1="185" y1="160" x2="232" y2="132"/>
-          <path d="M232 132 l12 -6 M232 132 l10 10"/>
-        </g>
-        <circle cx="185" cy="160" r="6" fill="var(--ink)"/>
-        <text x="200" y="268" text-anchor="middle" font-size="15" fill="var(--muted)" font-family="var(--font)">Robot zone</text>
-        <g id="hand" class="hand" tabindex="0" role="slider" aria-label="Hand zone position. Use arrow keys to move." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Overlap 0 percent, robot at full speed">
-          <circle id="handCircle" cx="400" cy="120" r="35" fill="var(--hand-fill)" stroke="var(--hand)" stroke-width="2.5"/>
-          <text id="handLabel" x="400" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="var(--hand)" font-family="var(--font)" pointer-events="none">hand</text>
-        </g>
-      </svg>
-      <div class="readout" aria-live="polite">
-        <div>Overlap ρ<b id="rho">0%</b></div>
-        <div>Speed σ = 1 − ρ<b id="sigma">100%</b></div>
-        <div id="stateBox">Robot<b id="state">Full speed</b></div>
-      </div>
-      <figcaption id="zone-cap">Drag the hand into the robot’s zone. This is the speed-scaling rule from my IISc research, where a camera tracks the operator’s hand and the UR5 slows in proportion to the overlap, stopping at full overlap.</figcaption>
-    </figure>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Pranav Rajesh Nair</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="Pranav_Rajesh_Nair_Resume.pdf">Resume</a></li>
+    </ul>
   </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="cloud" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Pranav<br>Rajesh Nair</h1>
+    <p class="lede">I want to build robots that work in the real world: robots that see messy environments, learn from people, and work safely beside them.</p>
+    <ul class="edu">
+      <li><b>M.S. Robotics</b>, Northeastern University, Boston (expected May 2028)</li>
+      <li><b>B.Tech Computer Science &amp; Engineering</b>, PES University, Bangalore (2025)</li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="Pranav_Rajesh_Nair_Resume.pdf">Resume</a>
+      <a class="btn" href="https://github.com/pranavrnair22">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/pranav-nair-b69b47265">LinkedIn</a>
+      <a class="btn" href="mailto:nair.p2@northeastern.edu">Email</a>
+    </div>
+    <p class="avail">Open to robotics co-op roles, Jan – Aug 2027</p>
+  </div>
+  <p class="cloud-note" aria-hidden="true">A simulated LiDAR scan of a tree field</p>
 </header>
+
+<div class="focus">
+  <div class="wrap">
+    <div><h3>Perception</h3><p>LiDAR and visual odometry, depth cameras, and vision pipelines that hold up outside the lab.</p></div>
+    <div><h3>Robot learning</h3><p>Imitation learning from human demonstrations, deployed and tested on real arms.</p></div>
+    <div><h3>Working with people</h3><p>Real-time safety systems that let robots keep working when humans come close.</p></div>
+  </div>
+</div>
 
 <main>
 <section id="projects">
   <div class="wrap">
-    <h2>Projects</h2>
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <p>Four systems, each tested on real data or real hardware.</p>
+    </div>
 
-    <!-- PROJECT 1 -->
+    <!-- PROJECT: Boreas -->
     <article class="project" id="boreas">
-      <h3>Odometry in snow and rain</h3>
-      <p class="when">Northeastern University, Jan – May 2026</p>
-      <p class="result">I benchmarked two LiDAR odometry methods and one visual SLAM system across clear, rain and snow driving. In snow, KISS-ICP degraded 38% while LOAM degraded 171%, and ORB-SLAM3’s tracking coverage fell to 1% in rain.</p>
-      <div class="media" data-youtube="" data-clip="assets/video/boreas.mp4" data-caption="Estimated trajectories against GPS/IMU ground truth."></div>
+      <div class="p-top">
+        <div>
+          <h3>Odometry in snow and rain</h3>
+          <p class="when">Northeastern University, Jan – May 2026</p>
+        </div>
+        <div class="stat"><b>38% vs 171%</b><span>KISS-ICP vs LOAM degradation in snow</span></div>
+      </div>
+      <div class="lead">
+        <p class="result">I benchmarked two LiDAR odometry methods and one visual SLAM system on real driving data across clear, rain and snow. In snow, KISS-ICP degraded 38% while LOAM degraded 171%, and ORB-SLAM3’s tracking coverage fell to 1% in rain.</p>
+        <div class="media" data-youtube="" data-clip="boreas.mp4" data-caption="Estimated trajectories against GPS/IMU ground truth."></div>
+      </div>
       <div class="cols">
         <div>
           <h4>The problem</h4>
@@ -174,17 +250,25 @@ footer p{color:var(--muted)}
               <tr><td>ORB-SLAM3</td><td>Camera</td><td>1% tracking coverage in rain</td></tr>
             </tbody>
           </table></div>
-          <div class="facts"><h4>Tools</h4><p>Python, Linux, KISS-ICP, LOAM, ORB-SLAM3, Boreas dataset (LiDAR, camera, GPS/IMU)</p></div>
+          <h4>Tools</h4>
+          <ul class="tools"><li>Python</li><li>Linux</li><li>KISS-ICP</li><li>LOAM</li><li>ORB-SLAM3</li><li>Boreas dataset</li><li>LiDAR</li><li>GPS/IMU</li></ul>
         </div>
       </div>
     </article>
 
-    <!-- PROJECT 2 -->
+    <!-- PROJECT: RBC -->
     <article class="project" id="rbc">
-      <h3>Ranked Behavior Cloning on a UR5</h3>
-      <p class="when">Robotics Innovations Lab, Indian Institute of Science, Jan – Oct 2025</p>
-      <p class="result">Plain behavior cloning copies every human demonstration equally, including slow, jerky ones. My method ranks demonstrations by how much they speed up the human–robot team and how smooth they are, then trains the policy to favor the best ones.</p>
-      <div class="media" data-youtube="" data-clip="assets/video/rbc.mp4" data-caption="The UR5 running the learned policy on the collaborative task board."></div>
+      <div class="p-top">
+        <div>
+          <h3>Ranked Behavior Cloning on a UR5</h3>
+          <p class="when">Robotics Innovations Lab, Indian Institute of Science, Jan – Oct 2025</p>
+        </div>
+        <div class="stat"><b>5.79 mm</b><span>position error on a real UR5, lowest of three methods</span></div>
+      </div>
+      <div class="lead">
+        <p class="result">Plain behavior cloning copies every human demonstration equally, including slow, jerky ones. My method ranks demonstrations by how much they speed up the human–robot team and how smooth they are, then trains the policy to favor the best ones.</p>
+        <div class="media" data-youtube="Avpj3mZ_Jro" data-clip="" data-caption="The UR5 working with a human operator on the collaborative task board."></div>
+      </div>
       <div class="cols">
         <div>
           <h4>What I built</h4>
@@ -207,18 +291,55 @@ footer p{color:var(--muted)}
               <tr><td>MaxEnt-IRL</td><td class="num">73.9%</td><td class="num">14.07 mm</td></tr>
             </tbody>
           </table></div>
-          <p style="margin-top:1rem">Published as a first-author paper in <i>Intelligent Service Robotics</i> (2026) and granted Indian Patent IN 612076.</p>
-          <div class="facts"><h4>Tools</h4><p>Python, UR5, UR RTDE, Intel RealSense D435i, MediaPipe, Blender, Linux</p></div>
+          <h4>Paper and patent</h4>
+          <ul class="refs">
+            <li><b>First-author journal publication.</b> “Ranked Behavior Cloning for Productivity-Driven Imitation Learning with Zone-Based Safety Modulation in Human–Robot Collaborative Tasks,” <i>Intelligent Service Robotics</i> 19:101, 2026. <a href="https://doi.org/10.1007/s11370-026-00761-y">DOI: 10.1007/s11370-026-00761-y</a></li>
+            <li><b>Granted Indian Patent (co-inventor).</b> “Artificial Intelligence-Based System and Method for Safe and Productive Human-Robot Collaboration,” IN 612076, Dec 2026.</li>
+          </ul>
+          <h4>Tools</h4>
+          <ul class="tools"><li>Python</li><li>UR5</li><li>UR RTDE</li><li>Imitation learning</li><li>Blender</li><li>Linux</li></ul>
         </div>
       </div>
     </article>
 
-    <!-- PROJECT 3 -->
+    <!-- PROJECT: Safety -->
     <article class="project" id="safety">
-      <h3>Vision-based safety layer for working near people</h3>
-      <p class="when">Part of my IISc research, 2025</p>
-      <p class="result">An overhead depth camera tracks the operator’s hand at 10 Hz and slows the robot in proportion to how close it gets. With it, Ranked BC spent 94.12% of task time outside the unsafe distance region.</p>
-      <div class="media" data-youtube="" data-clip="assets/video/safety.mp4" data-caption="The UR5 slowing as a hand enters its zone."></div>
+      <div class="p-top">
+        <div>
+          <h3>Vision-based safety layer for working near people</h3>
+          <p class="when">Part of my IISc research, 2025</p>
+        </div>
+        <div class="stat"><b>94.12%</b><span>of task time outside the unsafe region</span></div>
+      </div>
+      <div class="lead">
+        <div>
+          <p class="result">An overhead depth camera tracks the operator’s hand at 10 Hz and slows the robot in proportion to how close it gets, stopping only at full overlap.</p>
+          <p style="margin-top:1.1rem">Try it: drag the blue hand zone into the robot’s yellow zone. The numbers follow the same rule the UR5 used, where robot speed is scaled by σ = 1 − ρ and ρ is the overlap between the two zones.</p>
+        </div>
+        <figure class="zone" aria-labelledby="zone-cap">
+          <svg viewBox="0 0 520 320" role="img" aria-label="Interactive safety zone demo">
+            <defs><clipPath id="robotClip"><circle cx="210" cy="160" r="130"/></clipPath></defs>
+            <circle cx="210" cy="160" r="130" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2.5"/>
+            <g clip-path="url(#robotClip)"><circle id="handFillClip" cx="420" cy="110" r="34" fill="var(--amber)" opacity=".5"/></g>
+            <g stroke="var(--ink)" stroke-width="7" stroke-linecap="round" fill="none">
+              <line x1="185" y1="205" x2="235" y2="205"/><line x1="210" y1="205" x2="195" y2="150"/>
+              <line x1="195" y1="150" x2="242" y2="122"/><path d="M242 122 l12 -6 M242 122 l10 10"/>
+            </g>
+            <circle cx="195" cy="150" r="6" fill="var(--ink)"/>
+            <text x="210" y="252" text-anchor="middle" font-size="15" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">Robot zone</text>
+            <g id="hand" class="hand" tabindex="0" role="slider" aria-label="Hand zone. Drag it, or use the arrow keys." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Overlap 0 percent, full speed">
+              <circle id="handCircle" cx="420" cy="110" r="34" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/>
+              <text id="handLabel" x="420" y="115" text-anchor="middle" font-size="14" font-weight="600" fill="var(--blue)" font-family="IBM Plex Sans, sans-serif" pointer-events="none">hand</text>
+            </g>
+          </svg>
+          <div class="readout" aria-live="polite">
+            <div>Overlap ρ<b id="rho">0%</b></div>
+            <div>Speed σ<b id="sigma">100%</b></div>
+            <div id="stateBox">Robot<b id="state">Full speed</b></div>
+          </div>
+          <figcaption id="zone-cap">Drag the hand, or select it and use the arrow keys.</figcaption>
+        </figure>
+      </div>
       <div class="cols">
         <div>
           <h4>How it works</h4>
@@ -228,10 +349,10 @@ footer p{color:var(--muted)}
             <li>Each control step computes the overlap ratio ρ between the two zones and scales the policy’s commanded speed and timing by σ = 1 − ρ, through UR RTDE.</li>
             <li>At full overlap the robot holds still until the operator withdraws, then resumes at normal speed.</li>
           </ol>
-          <p>Because the response is proportional instead of a hard stop-and-start, the robot keeps working when people come close, which is exactly the trade-off between safety and productivity the research targets.</p>
+          <p>Because the response is proportional instead of a hard stop-and-start, the robot keeps working when people come close.</p>
         </div>
         <div>
-          <h4>Safety results (same layer on every policy)</h4>
+          <h4>Safety results, same layer on every policy</h4>
           <div class="scroll"><table>
             <thead><tr><th>Policy</th><th class="num">Safe navigation efficiency</th><th class="num">Time to collision</th></tr></thead>
             <tbody>
@@ -240,29 +361,38 @@ footer p{color:var(--muted)}
               <tr><td>MaxEnt-IRL</td><td class="num">80.76%</td><td class="num">3.5 s</td></tr>
             </tbody>
           </table></div>
-          <p style="margin-top:1rem;color:var(--muted)">Safe navigation efficiency is the share of task time the robot spent outside the unsafe distance region. Smoother learned motion triggered the safety layer less often.</p>
+          <p class="note">Safe navigation efficiency is the share of task time the robot spent outside the unsafe distance region. Smoother learned motion triggered the safety layer less often.</p>
+          <h4>Tools</h4>
+          <ul class="tools"><li>Intel RealSense D435i</li><li>MediaPipe</li><li>ArUco</li><li>OpenCV</li><li>UR RTDE</li></ul>
         </div>
       </div>
     </article>
 
-    <!-- PROJECT 4 -->
+    <!-- PROJECT: Chess -->
     <article class="project" id="chess">
-      <h3>CheckmateBot: a vision-guided chess robot</h3>
-      <p class="when">PES University C-IoT Lab, Jun – Jul 2024</p>
-      <p class="result">A Niryo Ned2 arm that sees the board, works out the human’s move, and plays back, including captures, castling, en passant and promotion. In a 25-person user study, 22 rated its move accuracy 8–10 out of 10.</p>
-      <figure class="media">
-        <img src="assets/img/checkmatebot.jpg" alt="Niryo Ned2 robot arm beside a red and green chessboard, with the wrist camera view showing detected pieces outlined in green" width="1084" height="575" loading="lazy">
-        <figcaption>The arm and its wrist camera (left), and the camera view with every detected piece outlined (right).</figcaption>
+      <div class="p-top">
+        <div>
+          <h3>CheckmateBot, a vision-guided chess robot</h3>
+          <p class="when">PES University C-IoT Lab, Jun – Jul 2024</p>
+        </div>
+        <div class="stat"><b>22 of 25</b><span>users rated move accuracy 8–10 out of 10</span></div>
+      </div>
+      <div class="lead">
+        <p class="result">A Niryo Ned2 arm that sees the board, works out the human’s move, and plays back, including captures, castling, en passant and promotion.</p>
+        <div class="media" data-youtube="Lcch9xvrFw0" data-clip="" data-caption="CheckmateBot playing against a human."></div>
+      </div>
+      <figure class="photo">
+        <img src="checkmatebot.jpg" alt="Niryo Ned2 robot arm beside a red and green chessboard, with the wrist camera view showing detected pieces outlined in green" width="1084" height="575" loading="lazy">
+        <figcaption style="font-size:.92rem;color:var(--muted);margin-top:.65rem">The arm and its wrist camera (left), and the camera view with every detected piece outlined (right).</figcaption>
       </figure>
-      <div class="media" data-youtube="" data-clip="assets/video/chess.mp4" data-caption="CheckmateBot playing a game."></div>
       <div class="cols">
         <div>
           <h4>The loop</h4>
           <ol>
-            <li><b>See.</b> Contour detection finds the board; HSV thresholds separate dark and light pieces, producing an 8×8 board matrix.</li>
+            <li><b>See.</b> Contour detection finds the board, and HSV thresholds separate dark and light pieces, producing an 8×8 board matrix.</li>
             <li><b>Understand.</b> Subtracting the new matrix from the previous one shows which squares changed, which gives the human’s move without any trained piece classifier.</li>
             <li><b>Decide.</b> python-chess validates the move and Stockfish picks the reply.</li>
-            <li><b>Act.</b> Four-corner calibration maps each square to arm coordinates, and pick-and-place logic executes the move, clearing captured pieces to a dump pose first.</li>
+            <li><b>Act.</b> Four-corner calibration maps each square to arm coordinates, and pick-and-place logic executes the move, clearing captured pieces first.</li>
           </ol>
         </div>
         <div>
@@ -272,7 +402,8 @@ footer p{color:var(--muted)}
             <li>Board size was a balance: too large and the arm couldn’t reach the far squares, too small and it knocked neighboring pieces.</li>
             <li>Grasping and placing took several rounds of changes to both the setup and the control logic.</li>
           </ul>
-          <div class="facts"><h4>Tools</h4><p>Python, OpenCV, python-chess, Stockfish, Tkinter, Niryo Ned2</p></div>
+          <h4>Tools</h4>
+          <ul class="tools"><li>Python</li><li>OpenCV</li><li>python-chess</li><li>Stockfish</li><li>Tkinter</li><li>Niryo Ned2</li></ul>
         </div>
       </div>
     </article>
@@ -281,19 +412,19 @@ footer p{color:var(--muted)}
 
 <section id="publications">
   <div class="wrap">
-    <h2>Patent and publications</h2>
+    <div class="sec-head"><h2>Patent and publications</h2></div>
     <ul class="pubs">
-      <li><b>Indian Patent IN 612076 (granted Dec 2026), co-inventor.</b> “Artificial Intelligence-Based System and Method for Safe and Productive Human-Robot Collaboration.” Applicant: Indian Institute of Science.</li>
-      <li><b>First-author journal paper.</b> “Ranked Behavior Cloning for Productivity-Driven Imitation Learning with Zone-Based Safety Modulation in Human–Robot Collaborative Tasks.” <i>Intelligent Service Robotics</i> 19:101, 2026. <a href="https://doi.org/10.1007/s11370-026-00761-y">doi.org/10.1007/s11370-026-00761-y</a></li>
-      <li><b>Conference paper.</b> Multimodal early detection of suicidal thoughts. ICICV 2025, Springer. <a href="https://doi.org/10.1007/978-3-032-09825-2_46">doi.org/10.1007/978-3-032-09825-2_46</a></li>
-      <li><b>3rd place, IEEE RAS Unimate Robothon (2023).</b> Built a surveillance robot with camera monitoring, obstacle detection and line following.</li>
+      <li><span class="kind">Granted patent</span><p><span class="title">Granted Indian Patent (Co-Inventor):</span> “Artificial Intelligence-Based System and Method for Safe and Productive Human-Robot Collaboration,” IN 612076, Dec 2026.</p></li>
+      <li><span class="kind">Journal</span><p><span class="title">First-Author Journal Publication:</span> “Ranked Behavior Cloning for Productivity-Driven Imitation Learning with Zone-Based Safety Modulation in Human–Robot Collaborative Tasks,” <i>Intelligent Service Robotics</i> 19:101, 2026. <a href="https://doi.org/10.1007/s11370-026-00761-y">DOI: 10.1007/s11370-026-00761-y</a></p></li>
+      <li><span class="kind">Conference</span><p><span class="title">Conference Paper:</span> Multimodal early detection of suicidal thoughts, ICICV 2025, Springer. <a href="https://doi.org/10.1007/978-3-032-09825-2_46">DOI: 10.1007/978-3-032-09825-2_46</a></p></li>
+      <li><span class="kind">Award</span><p><span class="title">3rd Place, IEEE RAS Unimate Robothon (2023):</span> Built a surveillance robot with camera monitoring, obstacle detection and line following.</p></li>
     </ul>
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <h2>Skills</h2>
+    <div class="sec-head"><h2>Skills</h2></div>
     <div class="skills">
       <div><h4>Languages</h4><p>Python, C++, C</p></div>
       <div><h4>Perception and ML</h4><p>LiDAR odometry (KISS-ICP, LOAM), visual SLAM (ORB-SLAM3), OpenCV, MediaPipe, TensorFlow, NumPy, imitation learning</p></div>
@@ -306,58 +437,87 @@ footer p{color:var(--muted)}
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p>I’m looking for robotics, perception and ML co-op roles for Jan – Aug 2027. Email me at <a href="mailto:nair.p2@northeastern.edu">nair.p2@northeastern.edu</a>.</p>
-  </div>
-</footer>
+<div class="end"><div class="wrap">© 2026 Pranav Rajesh Nair</div></div>
 
 <script>
 /* ---------- Media: YouTube embed or looping clip; hidden when neither exists ---------- */
 document.querySelectorAll('.media[data-youtube], .media[data-clip]').forEach(function(box){
   var yt=(box.dataset.youtube||'').trim(), clip=(box.dataset.clip||'').trim(), cap=box.dataset.caption||'';
   if(yt){
-    box.innerHTML='<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'" title="'+cap.replace(/"/g,'&quot;')+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'+(cap?'<figcaption>'+cap+'</figcaption>':'');
+    box.innerHTML='<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(yt)+'?rel=0" title="'+cap.replace(/"/g,'&quot;')+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'+(cap?'<figcaption>'+cap+'</figcaption>':'');
     return;
   }
   if(!clip){box.remove();return;}
   var v=document.createElement('video');
   v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',cap);
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){v.controls=true}else{v.autoplay=true}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true}else{v.autoplay=true}
   var s=document.createElement('source');s.src=clip;s.type='video/mp4';
   s.addEventListener('error',function(){box.remove()});
-  v.appendChild(s);
-  box.style.display='none';
+  v.appendChild(s);box.style.display='none';
   v.addEventListener('loadeddata',function(){box.style.display=''});
   box.appendChild(v);
   if(cap){var f=document.createElement('figcaption');f.textContent=cap;box.appendChild(f)}
 });
+
+/* ---------- Hero: simulated LiDAR point cloud of a tree field ---------- */
+(function(){
+  var c=document.getElementById('cloud'); if(!c||!c.getContext) return;
+  var ctx=c.getContext('2d'), pts=[], W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+  var rnd=(function(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}})(7);
+  function ground(x,z){return 0.35*Math.sin(x*0.35)+0.25*Math.cos(z*0.5)+0.15*Math.sin((x+z)*0.9)}
+  for(var i=0;i<4200;i++){var x=(rnd()-.5)*28,z=(rnd()-.5)*28;pts.push([x,ground(x,z),z,0])}
+  for(var r=-5;r<=5;r++)for(var k=-5;k<=5;k++){
+    if(rnd()<.15) continue;
+    var tx=r*2.4+(rnd()-.5)*.5, tz=k*2.4+(rnd()-.5)*.5, h=1.6+rnd()*1.6, g=ground(tx,tz);
+    for(var j=0;j<70;j++){var t=rnd(),rad=(1-t)*0.75*(0.6+rnd()*.4),a=rnd()*6.283;
+      pts.push([tx+Math.cos(a)*rad,g+0.4+t*h,tz+Math.sin(a)*rad,1])}
+    for(var j2=0;j2<6;j2++) pts.push([tx,g+rnd()*0.45,tz,1]);
+  }
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  var yaw=0.6, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, visible=true;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var cy=Math.cos(yaw),sy=Math.sin(yaw),pitch=0.42,cp=Math.cos(pitch),sp=Math.sin(pitch);
+    var f=Math.min(W,H)*1.15, ox=W*(W>640?0.68:0.5), oy=H*0.58;
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i], x=p[0]*cy-p[2]*sy, z=p[0]*sy+p[2]*cy, y=p[1];
+      var y2=y*cp-z*sp, z2=y*sp+z*cp+22;
+      if(z2<1) continue;
+      var sx=ox+x*f/z2, syy=oy-y2*f/z2;
+      if(sx<0||sx>W||syy<0||syy>H) continue;
+      var depth=Math.max(0,Math.min(1,(z2-10)/24)), a=0.85-depth*0.6;
+      ctx.fillStyle=p[3]?'rgba(226,164,0,'+a+')':'rgba(120,160,235,'+(a*0.75)+')';
+      var s=p[3]?1.6:1.3; ctx.fillRect(sx,syy,s,s);
+    }
+  }
+  function loop(){if(visible){yaw+=0.0009;draw()}requestAnimationFrame(loop)}
+  size();draw();
+  window.addEventListener('resize',function(){size();draw()});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(c)}
+  if(!reduce) requestAnimationFrame(loop);
+})();
 
 /* ---------- Safety zone demo: rho = lens area / (pi * min(r)^2), sigma = 1 - rho ---------- */
 (function(){
   var svg=document.querySelector('.zone svg'); if(!svg) return;
   var hand=document.getElementById('hand'), hc=document.getElementById('handCircle'),
       hf=document.getElementById('handFillClip'), hl=document.getElementById('handLabel');
-  var RX=200,RY=170,RR=140,HR=35, pos={x:400,y:120};
+  var RX=210,RY=160,RR=130,HR=34,pos={x:420,y:110};
   function lens(d,r1,r2){
     if(d>=r1+r2) return 0;
     if(d<=Math.abs(r1-r2)) return Math.PI*Math.min(r1,r2)*Math.min(r1,r2);
-    var a=r1*r1*Math.acos((d*d+r1*r1-r2*r2)/(2*d*r1)),
-        b=r2*r2*Math.acos((d*d+r2*r2-r1*r1)/(2*d*r2)),
+    var a=r1*r1*Math.acos((d*d+r1*r1-r2*r2)/(2*d*r1)), b=r2*r2*Math.acos((d*d+r2*r2-r1*r1)/(2*d*r2)),
         c=0.5*Math.sqrt((-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2));
     return a+b-c;
   }
   function update(){
-    pos.x=Math.max(HR,Math.min(520-HR,pos.x)); pos.y=Math.max(HR,Math.min(340-HR,pos.y));
+    pos.x=Math.max(HR,Math.min(520-HR,pos.x)); pos.y=Math.max(HR,Math.min(320-HR,pos.y));
     [hc,hf].forEach(function(c){c.setAttribute('cx',pos.x);c.setAttribute('cy',pos.y)});
     hl.setAttribute('x',pos.x); hl.setAttribute('y',pos.y+5);
-    var d=Math.hypot(pos.x-RX,pos.y-RY), rho=lens(d,RR,HR)/(Math.PI*HR*HR);
-    rho=Math.max(0,Math.min(1,rho)); var p=Math.round(rho*100), sig=100-p;
+    var d=Math.hypot(pos.x-RX,pos.y-RY), rho=Math.max(0,Math.min(1,lens(d,RR,HR)/(Math.PI*HR*HR)));
+    var p=Math.round(rho*100), sig=100-p, st=p>=100?'Stopped':(p>0?'Slowing':'Full speed');
     document.getElementById('rho').textContent=p+'%';
     document.getElementById('sigma').textContent=sig+'%';
-    var st=p>=100?'Stopped':(p>0?'Slowing':'Full speed');
     document.getElementById('state').textContent=st;
     document.getElementById('stateBox').className=p>=100?'state-stop':'';
     hand.setAttribute('aria-valuenow',p);
